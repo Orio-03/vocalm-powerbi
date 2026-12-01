@@ -1,0 +1,161 @@
+table FactMinute
+	lineageTag: db7cf73b-cada-4e76-9191-3c58d3b0d3a6
+
+	measure 'Talking Hours' = DIVIDE ( SUM ( FactMinute[SpeakingSeconds] ), 3600 )
+		formatString: 0.0
+		lineageTag: 38d4835d-a9bf-4bd5-973c-6a8ab6a4c090
+
+	measure 'Loud Moments' = COUNTROWS ( FactLoudMoment )
+		formatString: #,0
+		lineageTag: 0eefca99-7062-47d2-89da-bf5d53c058d3
+
+	measure 'Loud Moments per Talking Hour' = DIVIDE ( [Loud Moments], [Talking Hours] )
+		formatString: 0.0
+		lineageTag: 95a1d3f8-9a27-4160-ba69-abb0d40b48a4
+
+	measure 'Share of Talk Over Line' = DIVIDE ( SUM ( FactMinute[OverLineSeconds] ), SUM ( FactMinute[SpeakingSeconds] ) )
+		formatString: 0.0%
+		lineageTag: 6615535d-59c4-4afd-8a18-e63298d8eefb
+
+	measure 'Avg Voice Level dBFS' = DIVIDE ( SUM ( FactMinute[LevelDbSeconds] ), SUM ( FactMinute[SpeakingSeconds] ) )
+		formatString: 0.0
+		lineageTag: e67274c4-14ea-4f98-9051-473ea96d040e
+
+	measure 'Avg Overshoot dB' = AVERAGE ( FactLoudMoment[OverLineDb] )
+		formatString: 0.0
+		lineageTag: 118275ca-3a3e-413b-99a0-203a5cc03346
+
+	measure 'Loudest Peak dBFS' = MAX ( FactLoudMoment[PeakDbfs] )
+		formatString: 0.0
+		lineageTag: daa8105b-a950-4677-bb3f-c76081c4da41
+
+	measure 'Sessions' = DISTINCTCOUNT ( FactMinute[SessionKey] )
+		formatString: #,0
+		lineageTag: 4d372a48-d823-4517-a7f3-2125fd546840
+
+	measure 'Loud per Hour Prev 7 Days' = CALCULATE ( [Loud Moments per Talking Hour], DATEADD ( DimDate[Date], -7, DAY ) )
+		formatString: 0.0
+		lineageTag: cbd6b295-6961-49e9-b559-8953994903d4
+
+	measure 'Loud per Hour WoW %' = DIVIDE ( [Loud Moments per Talking Hour] - [Loud per Hour Prev 7 Days], [Loud per Hour Prev 7 Days] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 08fa9e27-55dd-48be-8061-99321b80bf75
+
+	column MinuteStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		isHidden
+		lineageTag: ccf3e0bd-90de-4fc8-b968-489b868e3d94
+		summarizeBy: none
+		sourceColumn: MinuteStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e3070075-131c-453c-8501-4dd57179d068
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 02fc1878-6ac2-44ff-95f0-c24ce68c1c65
+		summarizeBy: none
+		sourceColumn: HourKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3caa17a6-9eda-4a7c-a59b-a558dded3816
+		summarizeBy: none
+		sourceColumn: AppKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a77d8e15-c9e7-49bc-9803-47b553b895ef
+		summarizeBy: none
+		sourceColumn: SessionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpeakingSeconds
+		dataType: double
+		lineageTag: a89d2567-9a2c-4a9c-addf-a77a91863598
+		summarizeBy: sum
+		sourceColumn: SpeakingSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverLineSeconds
+		dataType: double
+		lineageTag: 85e82e87-dab3-45d6-a5d6-ece6867014e9
+		summarizeBy: sum
+		sourceColumn: OverLineSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoudMoments
+		dataType: int64
+		formatString: 0
+		lineageTag: 615dfec9-9b35-4dea-92e1-3203bd228383
+		summarizeBy: sum
+		sourceColumn: LoudMoments
+
+		annotation SummarizationSetBy = Automatic
+
+	column LevelDbSeconds
+		dataType: double
+		lineageTag: 29f50444-9aba-4469-91ef-1201877c7766
+		summarizeBy: sum
+		sourceColumn: LevelDbSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgLevelDbfs
+		dataType: double
+		lineageTag: a2daa6be-4d2f-4b80-981a-3fee22cc6d53
+		summarizeBy: sum
+		sourceColumn: AvgLevelDbfs
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeakDbfs
+		dataType: double
+		lineageTag: c4664a66-372d-4670-8901-cb78685d53f5
+		summarizeBy: sum
+		sourceColumn: PeakDbfs
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineDbfs
+		dataType: double
+		lineageTag: 1da43852-b73f-403c-9766-341626d8ad3a
+		summarizeBy: sum
+		sourceColumn: LineDbfs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactMinute = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactMinute.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MinuteStart", type datetime}, {"DateKey", Int64.Type}, {"HourKey", Int64.Type}, {"AppKey", Int64.Type}, {"SessionKey", Int64.Type}, {"SpeakingSeconds", type number}, {"OverLineSeconds", type number}, {"LoudMoments", Int64.Type}, {"LevelDbSeconds", type number}, {"AvgLevelDbfs", type number}, {"PeakDbfs", type number}, {"LineDbfs", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

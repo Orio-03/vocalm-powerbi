@@ -1,0 +1,31 @@
+relationship 0ce59b03-76dd-4dc6-95db-fd36f543d3e0
+	fromColumn: FactMinute.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 12cc163a-9b07-4d1c-b738-7ffdda6d3851
+	fromColumn: FactMinute.HourKey
+	toColumn: DimHour.HourKey
+
+relationship 24e39af8-4bf1-4a78-bc97-39f47838f531
+	fromColumn: FactMinute.AppKey
+	toColumn: DimApp.AppKey
+
+relationship a851164d-15b9-48b1-9a12-481b5a5c4e5c
+	fromColumn: FactMinute.SessionKey
+	toColumn: DimSession.SessionKey
+
+relationship 85ee00f6-6d65-4df0-ab56-9ccce74a2900
+	fromColumn: FactLoudMoment.DateKey
+	toColumn: DimDate.DateKey
+
+relationship cabc8240-58d0-4963-8d78-7b39f5bef64f
+	fromColumn: FactLoudMoment.HourKey
+	toColumn: DimHour.HourKey
+
+relationship c2de4f46-cc21-43c9-910e-9bc993dc0782
+	fromColumn: FactLoudMoment.AppKey
+	toColumn: DimApp.AppKey
+
+relationship c483af61-fdb4-4edd-8c20-b1433c6f185f
+	fromColumn: FactLoudMoment.SessionKey
+	toColumn: DimSession.SessionKey

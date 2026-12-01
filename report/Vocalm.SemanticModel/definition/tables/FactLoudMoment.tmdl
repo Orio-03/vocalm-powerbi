@@ -1,0 +1,106 @@
+table FactLoudMoment
+	lineageTag: f4c3c24b-4dfc-4e97-9717-48ccfd436248
+
+	column LoudMomentKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6de266f0-4987-4e84-8250-39a8bccf8ded
+		summarizeBy: none
+		sourceColumn: LoudMomentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timestamp
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		isHidden
+		lineageTag: d79ed609-0d22-46c0-bc15-1b516c15be0b
+		summarizeBy: none
+		sourceColumn: Timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6b9655dd-e158-41ca-b6fb-639a40952424
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 35fabc82-0aff-42ec-abe8-cc4bd2eda57a
+		summarizeBy: none
+		sourceColumn: HourKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 10d7b3af-3fab-45dc-81c8-a5ca4f400ad6
+		summarizeBy: none
+		sourceColumn: AppKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f67bc4f8-cbfe-44b0-9411-52a8e588da60
+		summarizeBy: none
+		sourceColumn: SessionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeakDbfs
+		dataType: double
+		lineageTag: db86123d-f14b-456f-9ece-354c0b252094
+		summarizeBy: sum
+		sourceColumn: PeakDbfs
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineDbfs
+		dataType: double
+		lineageTag: 1867b375-b6bd-4bf5-b211-20dcf04253a2
+		summarizeBy: sum
+		sourceColumn: LineDbfs
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverLineDb
+		dataType: double
+		lineageTag: 046a4ee6-8df7-4517-bfae-dc26637af11f
+		summarizeBy: sum
+		sourceColumn: OverLineDb
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationSeconds
+		dataType: double
+		lineageTag: f2d7df67-4cf9-42c2-a9ac-dd7607c5aed1
+		summarizeBy: sum
+		sourceColumn: DurationSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactLoudMoment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactLoudMoment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"LoudMomentKey", Int64.Type}, {"Timestamp", type datetime}, {"DateKey", Int64.Type}, {"HourKey", Int64.Type}, {"AppKey", Int64.Type}, {"SessionKey", Int64.Type}, {"PeakDbfs", type number}, {"LineDbfs", type number}, {"OverLineDb", type number}, {"DurationSeconds", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

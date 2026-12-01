@@ -1,0 +1,40 @@
+table DimApp
+	lineageTag: 6cd74d30-6969-4dc6-a426-2456b8b41720
+
+	column AppKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d53a59cd-01f4-4aba-8a52-3abf09a728e6
+		summarizeBy: none
+		sourceColumn: AppKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppName
+		dataType: string
+		lineageTag: 44c1029f-8b80-41ab-b2d8-bd86dc18192c
+		summarizeBy: none
+		sourceColumn: AppName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppType
+		dataType: string
+		lineageTag: 745264d9-dc11-445a-8942-0c496ad71202
+		summarizeBy: none
+		sourceColumn: AppType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimApp = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimApp.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"AppKey", Int64.Type}, {"AppName", type text}, {"AppType", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,126 @@
+table DimDate
+	lineageTag: 2b8dbb37-7183-4a90-95e7-abbe5f639240
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5912318f-b4b6-4026-aca7-996613a0f593
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: a27442bc-79df-41c7-88c4-668c30628fc4
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7447fcfd-77fe-46aa-8d7c-85d6b58824a8
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 48b1a8b2-4bbf-432d-ab6f-0c0e0fc16aef
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 75ff838b-06a6-4aa2-afbd-c0c8b95568e6
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 5046cc6e-0a2d-4637-bf8c-387810115491
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsoWeek
+		dataType: string
+		lineageTag: 6fd7aa8f-5e5b-463c-a70a-54da4058dfad
+		summarizeBy: none
+		sourceColumn: IsoWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c9e1713e-cae3-479c-89ce-78edcba6ee3b
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 869d2a9b-b3a5-40e7-a334-df915f025293
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayName
+		dataType: string
+		lineageTag: 80355ada-5acc-47e6-af83-077da4ffdb6b
+		summarizeBy: none
+		sourceColumn: WeekdayName
+		sortByColumn: WeekdayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayShort
+		dataType: string
+		lineageTag: d574ffb1-166a-4d7c-9182-5e11bfa052d0
+		summarizeBy: none
+		sourceColumn: WeekdayShort
+		sortByColumn: WeekdayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: string
+		lineageTag: 15593a44-19ab-40bf-a6fc-f6972c541fd6
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"IsoWeek", type text}, {"WeekStart", type date}, {"WeekdayNo", Int64.Type}, {"WeekdayName", type text}, {"WeekdayShort", type text}, {"IsWeekend", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

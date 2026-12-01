@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "findings",
+  "position": {
+    "x": 860,
+    "y": 424,
+    "z": 10000,
+    "width": 396,
+    "height": 288,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Normalising changes the ranking. Skyreach Arena has the most loud moments in total (177 vs 166), but per hour of talking Ironfall Tactics is clearly the loudest game (22.4 vs 18.3).",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Calmer over time: loud moments per talking hour fell from 18.9 in the first four weeks to 13.2 in the last four, about 30% lower.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Data note: the loudness line was recalibrated on 5 Sep 2026 (−21 → −24 dBFS). A stricter line flags more moments, so the real improvement is probably larger than the chart shows.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

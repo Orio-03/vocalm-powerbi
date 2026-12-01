@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "card3",
+  "position": {
+    "x": 960,
+    "y": 76,
+    "z": 5000,
+    "width": 296,
+    "height": 100,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMinute"
+                    }
+                  },
+                  "Property": "Share of Talk Over Line"
+                }
+              },
+              "queryRef": "FactMinute.Share of Talk Over Line",
+              "nativeQueryRef": "Share of Talk Over Line",
+              "displayName": "Share of talking over the line"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

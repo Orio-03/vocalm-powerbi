@@ -1,0 +1,36 @@
+// Vocalm star schema: DAX measures. In Power BI: Home > New measure, then paste one measure at a time
+// (everything from its name down to the blank line). Keep them on FactMinute or in a separate measure table.
+
+Talking Hours =
+DIVIDE ( SUM ( FactMinute[SpeakingSeconds] ), 3600 )
+
+Loud Moments =
+COUNTROWS ( FactLoudMoment )
+
+// The fair comparison: loud moments per hour of talking, so a game you play more
+// isn't ranked louder just because you played it more.
+Loud Moments per Talking Hour =
+DIVIDE ( [Loud Moments], [Talking Hours] )
+
+Share of Talk Over Line =
+DIVIDE ( SUM ( FactMinute[OverLineSeconds] ), SUM ( FactMinute[SpeakingSeconds] ) )
+
+// Time-weighted average voice level (a plain AVERAGE of AvgLevelDbfs would over-weight quiet minutes).
+Avg Voice Level dBFS =
+DIVIDE ( SUM ( FactMinute[LevelDbSeconds] ), SUM ( FactMinute[SpeakingSeconds] ) )
+
+Avg Overshoot dB =
+AVERAGE ( FactLoudMoment[OverLineDb] )
+
+Loudest Peak dBFS =
+MAX ( FactLoudMoment[PeakDbfs] )
+
+Sessions =
+DISTINCTCOUNT ( FactMinute[SessionKey] )
+
+// Week-over-week: needs DimDate marked as the date table (Table tools > Mark as date table > Date).
+Loud per Hour Prev 7 Days =
+CALCULATE ( [Loud Moments per Talking Hour], DATEADD ( DimDate[Date], -7, DAY ) )
+
+Loud per Hour WoW % =
+DIVIDE ( [Loud Moments per Talking Hour] - [Loud per Hour Prev 7 Days], [Loud per Hour Prev 7 Days] )

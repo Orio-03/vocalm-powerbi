@@ -1,0 +1,70 @@
+table DimSession
+	lineageTag: 491fc644-c5ef-4e40-8271-fbc46b357af2
+
+	column SessionKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1bc04a74-0f6b-4d6a-ad10-fb1e134883f8
+		summarizeBy: none
+		sourceColumn: SessionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 638cb3bd-7787-4cf1-ab73-25669d146593
+		summarizeBy: none
+		sourceColumn: SessionStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionEnd
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: eee63e57-d60b-4f95-a501-30d349ab1d7a
+		summarizeBy: none
+		sourceColumn: SessionEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2f706d0a-ff41-4885-a362-8624860e9c07
+		summarizeBy: none
+		sourceColumn: StartDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartHourKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 0c8aea18-4fe9-4aca-adc0-c39ed3826874
+		summarizeBy: none
+		sourceColumn: StartHourKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMinutes
+		dataType: double
+		lineageTag: 111dc65a-38ab-4a73-9c6c-abc8748fe6d3
+		summarizeBy: none
+		sourceColumn: DurationMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSession = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimSession.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SessionKey", Int64.Type}, {"SessionStart", type datetime}, {"SessionEnd", type datetime}, {"StartDateKey", Int64.Type}, {"StartHourKey", Int64.Type}, {"DurationMinutes", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

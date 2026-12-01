@@ -1,0 +1,4 @@
+expression DataFolder = "C:\vocalm-powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7c6b565a-1944-4afb-890e-41f7f83cdcdd
+
+	annotation PBI_ResultType = Text
